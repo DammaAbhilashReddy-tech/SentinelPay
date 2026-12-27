@@ -55,6 +55,8 @@ app.use((error, _request, response, next) => {
 const savedEvidence = await loadEvidence();
 if (savedEvidence.length) store.restoreEvidence(savedEvidence);
 
-app.listen(config.port, "127.0.0.1", () => {
-  console.log(`SentinelPay API and app listening at http://localhost:${config.port}`);
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`SentinelPay API and app listening at http://0.0.0:${PORT}`);
 });
+;
